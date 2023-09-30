@@ -12,7 +12,6 @@ The REST API for the XLP Backend.
 ``` bash
     curl --location --request POST 'http://localhost:8080/account/register' \
     --header 'Content-Type: application/json' \
-    --header 'Cookie: access_token={{access_token}} \
     --data-raw '{
         "email": "test@email.com",
         "password": "password123",
@@ -29,3 +28,28 @@ The REST API for the XLP Backend.
     Content-Length: 2
 
     {"user":{"id":"264151d2-6dcb-4b89-b55d-65b2378e6105","email":"test@email.com"}}
+
+## Account Login
+
+### Request
+
+`POST /account/login`
+``` bash
+    curl --location --request POST 'http://localhost:8080/account/login' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "email": "test@email.com",
+        "password": "password123"
+    }'
+
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+    {"access_token":{"token":"<access_token>","tokenOptions":{"httpOnly":true,"secure":false,"maxAge":2592000000}}}
