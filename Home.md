@@ -56,7 +56,7 @@ The REST API for the XLP Backend.
 
 
 
-# My reference.
+# Reference.
 
 * [Express JS Documentation ](https://expressjs.com/)
 * [Sequelize ORM](https://sequelize.org/docs/v6/)
