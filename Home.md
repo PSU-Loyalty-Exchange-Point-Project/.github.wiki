@@ -53,3 +53,12 @@ The REST API for the XLP Backend.
     Content-Length: 2
 
     {"access_token":{"token":"<access_token>","tokenOptions":{"httpOnly":true,"secure":false,"maxAge":2592000000}}}
+
+
+
+# My reference.
+
+* [Express JS Documentation ](https://expressjs.com/)
+* [Sequelize ORM](https://sequelize.org/docs/v6/)
+* [Node JSON Web Token Documentation](https://github.com/auth0/node-jsonwebtoken#readme)
+* [JEST (JS Testing Framework) Documentation](https://jestjs.io/docs/getting-started)
