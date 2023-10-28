@@ -54,7 +54,71 @@ The REST API for the XLP Backend.
 
     {"access_token":{"token":"<access_token>","tokenOptions":{"httpOnly":true,"secure":false,"maxAge":2592000000}}}
 
+## Get Balance
 
+### Request
+
+`GET /wallet/balance`
+``` bash
+    curl --location --request POST 'http://localhost:8080/wallet/balance?userId=264151d2-6dcb-4b89-b55d-65b2378e6105' \
+    --header 'Content-Type: application/json' \
+
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+    { "useId": "264151d2-6dcb-4b89-b55d-65b2378e6105", "wallet": { "id": "264151d2-6dcb-4b89-b55d-65b2378e6105", "balance": 500}})
+
+## Add Balance
+
+### Request
+
+`POST /wallet/add`
+``` bash
+    curl --location --request POST 'http://localhost:8080/wallet/add' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "userId": "264151d2-6dcb-4b89-b55d-65b2378e6105",
+        "amount": "100"
+    }'
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+    { "user": "264151d2-6dcb-4b89-b55d-65b2378e6105", "balance": 600, "added_amount": 100 })
+
+## Deduct Balance
+
+### Request
+
+`POST /wallet/deduct`
+``` bash
+    curl --location --request POST 'http://localhost:8080/wallet/deduct' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "userId": "264151d2-6dcb-4b89-b55d-65b2378e6105",
+        "amount": "100"
+    }'
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+    { "user": "264151d2-6dcb-4b89-b55d-65b2378e6105", "balance": 500, "deducted_balance": 100 })
 
 # References
 
