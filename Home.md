@@ -163,7 +163,18 @@ The REST API for the XLP Backend.
     Connection: close
     Content-Type: application/json
     Content-Length: 2
-    {"message": "Gift card created"}
+    {
+        "giftCard": {
+            "id": "73a40018-9c0f-43ef-9d08-933583ce56d9",
+            "number": "JNU7I7ZJ05HR",
+            "value": 100,
+            "price": 100,
+            "status": "consumed",
+            "expiresAt": "2024-11-10T19:25:41.926Z",
+            "createdAt": "2023-11-11T19:22:21.287Z",
+            "updatedAt": "2023-11-11T19:25:41.926Z"
+        }
+    }
 
 
 # References
