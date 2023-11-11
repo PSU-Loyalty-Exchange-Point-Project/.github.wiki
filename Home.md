@@ -120,6 +120,52 @@ The REST API for the XLP Backend.
     Content-Length: 2
     { "user": "264151d2-6dcb-4b89-b55d-65b2378e6105", "balance": 500, "deducted_balance": 100 })
 
+## Create Gift Card
+
+### Request
+
+`POST /gift-card/create`
+``` bash
+    curl --location --request POST 'http://localhost:8080/gift-card/create' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "value": 100,        
+        "amount": "100"
+    }'
+```
+### Response
+
+    HTTP/1.1 201 CREATED
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 201 CREATED
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+    {"message": "Gift card created"}
+
+## Redeem Gift Card
+
+### Request
+
+`POST /gift-card/redeem`
+``` bash
+    curl --location --request POST 'http://localhost:8080/gift-card/redeem' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "giftCardNumber": "KSZ73F8HWRG"       
+    }'
+```
+### Response
+
+    HTTP/1.1 201 CREATED
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 201 CREATED
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+    {"message": "Gift card created"}
+
+
 # References
 
 * [Express JS Documentation ](https://expressjs.com/)
