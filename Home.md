@@ -37,7 +37,7 @@ The REST API for the XLP Backend.
 `GET /account/verify-otp/<base64_id>`
 ``` bash
     curl --location --request GET 'http://localhost:8080/account/verify-otp/<base64_id>' \
-    --header 'Content-Type: application/json' \
+    --header 'Content-Type: application/json' 
 ```
 ### Response
 
@@ -72,6 +72,25 @@ The REST API for the XLP Backend.
     Content-Length: 2
 
     {"message":"OTP confirmed"}
+
+## Activate Account
+### Request
+
+`GET /account/activate/<base64_id>/<token>`
+``` bash
+    curl --location --request GET 'http://localhost:8080/account/activate/<base64_id>/<token>' \
+    --header 'Content-Type: application/json' 
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 08 Dec 2023 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+    { message: "Email verified successfully" }
 
 ## Account Login
 
