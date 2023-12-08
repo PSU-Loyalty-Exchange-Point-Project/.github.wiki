@@ -139,6 +139,7 @@ The REST API for the XLP Backend.
 
     {"headers":{"access_token":{"token":"<access_token>","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
 
+## Account Logout
 ### Request
 
 `POST /account/logout`
