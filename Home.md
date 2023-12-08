@@ -15,19 +15,63 @@ The REST API for the XLP Backend.
     --data-raw '{
         "email": "test@email.com",
         "password": "password123",
-        "phoneNumber": "500000001"
+        "rePassword": "password123",
+        "countryCode": "966",
+        "phoneNumber": "500000004"
     }'
 ```
 ### Response
 
     HTTP/1.1 201 CREATED
-    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Date: Thu, 08 Dec 2023 12:36:30 GMT
     Status: 201 CREATED
     Connection: close
     Content-Type: application/json
     Content-Length: 2
 
-    {"user":{"id":"264151d2-6dcb-4b89-b55d-65b2378e6105","email":"test@email.com"}}
+    {"uid": "<base64_id>"}
+
+## Verify OTP
+### Request
+
+`GET /account/verify-otp/<base64_id>`
+``` bash
+    curl --location --request GET 'http://localhost:8080/account/verify-otp/<base64_id>' \
+    --header 'Content-Type: application/json' \
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 08 Dec 2023 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+    {"userPhoneNumber":"********0104"}
+
+
+## Verify OTP (Register Account)
+### Request
+
+`POST /account/verify-otp/<base64_id>`
+``` bash
+    curl --location --request POST 'http://localhost:8080/account/verify-otp/<base64_id>' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "code": "123456"
+    }'
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 08 Dec 2023 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+    {"message":"OTP confirmed"}
 
 ## Account Login
 
@@ -52,7 +96,30 @@ The REST API for the XLP Backend.
     Content-Type: application/json
     Content-Length: 2
 
-    {"access_token":{"token":"<access_token>","tokenOptions":{"httpOnly":true,"secure":false,"maxAge":2592000000}}}
+    {"uid": "<base64_id>"}
+
+## Verify OTP (Login)
+### Request
+
+`POST /account/verify-otp/<base64_id>`
+``` bash
+    curl --location --request POST 'http://localhost:8080/account/verify-otp/<base64_id>' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+        "code": "123456"
+    }'
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 08 Dec 2023 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+    {"headers":{"access_token": 
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzYzY3NTFmNi04NWI4LTQ5MjUtOGI4YS1lZDUyNjA3MjMzMDAiLCJpYXQiOjE3MDIwNTMwMTMsImV4cCI6MTcwMjA1NDgxM30.IAzU-sv1qbOyIjENsj3nCeLULxQjVMvGcfcQEYSzr30","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
 
 ## Get Balance
 
