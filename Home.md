@@ -118,8 +118,7 @@ The REST API for the XLP Backend.
     Content-Type: application/json
     Content-Length: 2
 
-    {"headers":{"access_token": 
-{"token":"<access_token>","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
+    {"headers":{"access_token":{"token":"<access_token>","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
 
 ## Get Balance
 
