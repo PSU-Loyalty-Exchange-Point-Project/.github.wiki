@@ -156,8 +156,24 @@ The REST API for the XLP Backend.
     Content-Type: application/json
     Content-Length: 2
 
-## Get Balance
+## Check Authorization
+### Request
 
+`POST /account/check-authorization`
+``` bash
+    curl --location --request POST 'http://localhost:8080/account/check-authorization' \
+    --header 'Content-Type: application/json' 
+```
+### Response
+
+    HTTP/1.1 200 OK
+    Date: Thu, 24 Feb 2011 12:36:30 GMT
+    Status: 200 OK
+    Connection: close
+    Content-Type: application/json
+    Content-Length: 2
+
+## Get Balance
 ### Request
 
 `GET /wallet/balance`
