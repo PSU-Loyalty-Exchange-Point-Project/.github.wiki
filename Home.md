@@ -119,7 +119,7 @@ The REST API for the XLP Backend.
     Content-Length: 2
 
     {"headers":{"access_token": 
-{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzYzY3NTFmNi04NWI4LTQ5MjUtOGI4YS1lZDUyNjA3MjMzMDAiLCJpYXQiOjE3MDIwNTMwMTMsImV4cCI6MTcwMjA1NDgxM30.IAzU-sv1qbOyIjENsj3nCeLULxQjVMvGcfcQEYSzr30","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
+{"token":"<access_token>","options":{"httpOnly":true,"secure":false,"maxAge":1800000}}}}
 
 ## Get Balance
 
